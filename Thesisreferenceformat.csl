@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl"
+       version="1.0"
+       class="in-text"
+       default-locale="en-GB">
+
+  <info>
+    <title>Victoria University (author-date/Harvard) – RAJENDRA PRASAD</title>
+    <id>http://www.zotero.org/styles/victoria-university-harvard-rajendra-prasad</id>
+    <category citation-format="author-date"/>
+    <updated>2026-01-12</updated>
+  </info>
+
+  <!-- AUTHOR -->
+  <macro name="author">
+    <names variable="author"
+           delimiter=", "
+           and="symbol"
+           et-al-min="3"
+           et-al-use-first="1">
+      <name name-as-sort-order="all"
+            initialize-with="."
+            delimiter=", "/>
+      <et-al font-style="italic"/>
+    </names>
+  </macro>
+
+  <!-- YEAR -->
+  <macro name="year">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+
+  <!-- TITLE -->
+  <macro name="title">
+    <choose>
+      <if type="article-journal">
+        <text variable="title" quotes="true"/>
+      </if>
+      <else-if type="chapter">
+        <text variable="title" quotes="true"/>
+      </else-if>
+      <else-if type="paper-conference">
+        <text variable="title" quotes="true"/>
+      </else-if>
+      <else>
+        <text variable="title"/>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- JOURNAL DETAILS (NOT ITALIC) -->
+  <macro name="container">
+    <group delimiter=", ">
+      <text variable="container-title"/>
+      <group>
+        <text value="Vol. "/>
+        <text variable="volume"/>
+      </group>
+      <group>
+        <text value="no. "/>
+        <text variable="issue"/>
+      </group>
+      <group>
+        <text value="pp. "/>
+        <text variable="page"/>
+      </group>
+    </group>
+  </macro>
+
+  <!-- BOOK PUBLISHER -->
+  <macro name="publisher">
+    <group delimiter=", ">
+      <text variable="publisher"/>
+      <text variable="publisher-place"/>
+    </group>
+  </macro>
+
+  <!-- WEB -->
+  <macro name="web">
+    <group delimiter=" ">
+      <text value="Available from : &lt;"/>
+      <text variable="URL"/>
+      <text value="&gt;"/>
+      <group prefix=" [" suffix="]">
+        <date variable="accessed">
+          <date-part name="day"/>
+          <date-part name="month" form="long"/>
+          <date-part name="year"/>
+        </date>
+      </group>
+    </group>
+  </macro>
+
+  <!-- IN-TEXT CITATION -->
+  <citation>
+    <layout delimiter=" ">
+      <group delimiter=" ">
+        <names variable="author"
+               et-al-min="3"
+               et-al-use-first="1"
+               and="symbol">
+          <name form="short"/>
+          <et-al font-style="italic"/>
+        </names>
+        <date variable="issued">
+          <date-part name="year"/>
+        </date>
+      </group>
+    </layout>
+  </citation>
+
+  <!-- BIBLIOGRAPHY -->
+  <bibliography hanging-indent="true">
+    <layout suffix=".">
+      <group delimiter=", ">
+        <text macro="author"/>
+        <text macro="year"/>
+        <text macro="title"/>
+        <choose>
+          <if type="article-journal">
+            <text macro="container"/>
+          </if>
+          <else-if type="webpage">
+            <text macro="web"/>
+          </else-if>
+          <else>
+            <text macro="publisher"/>
+          </else>
+        </choose>
+      </group>
+    </layout>
+  </bibliography>
+
+</style>
